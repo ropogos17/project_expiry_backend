@@ -110,11 +110,21 @@ jobs:
 
             git pull --ff-only origin main
 
+            docker compose --env-file app.env run \
+              --rm --no-deps -T --interactive=false \
+              --entrypoint caddy caddy \
+              validate --config /etc/caddy/Caddyfile \
+              --adapter caddyfile </dev/null
+
             docker compose --env-file app.env up -d --wait db
 
             docker compose --env-file app.env run --rm -T --interactive=false migrate </dev/null
 
             docker compose --env-file app.env up -d --build app caddy
+
+            docker compose --env-file app.env exec -T caddy \
+              caddy reload --config /etc/caddy/Caddyfile \
+              --adapter caddyfile </dev/null
 
             echo "Deployment completed successfully."
           REMOTE
