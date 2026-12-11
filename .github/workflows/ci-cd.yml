@@ -112,7 +112,9 @@ jobs:
 
             docker compose --env-file app.env up -d --wait db
 
-            docker compose --env-file app.env run --rm migrate
+            docker compose --env-file app.env run --rm -T --interactive=false migrate </dev/null
 
             docker compose --env-file app.env up -d --build app caddy
+
+            echo "Deployment completed successfully."
           REMOTE
