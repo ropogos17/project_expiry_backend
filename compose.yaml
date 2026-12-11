@@ -56,8 +56,15 @@ services:
       - caddy_config:/config
     depends_on:
       - app
+    networks:
+      - default
+      - static-affairs-proxy
 
 volumes:
   postgres_data:
   caddy_data:
   caddy_config:
+
+networks:
+  static-affairs-proxy:
+    external: true
