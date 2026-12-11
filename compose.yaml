@@ -56,6 +56,7 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy_data:/data
       - caddy_config:/config
+      - /etc/static-affairs/preview-users:/etc/caddy/preview-users:ro
     depends_on:
       - app
     networks:
