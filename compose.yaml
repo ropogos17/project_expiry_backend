@@ -53,10 +53,10 @@ services:
       - "443:443"
       - "443:443/udp"
     volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./caddy:/etc/caddy:ro
       - caddy_data:/data
       - caddy_config:/config
-      - /etc/static-affairs/preview-users:/etc/caddy/preview-users:ro
+      - /etc/static-affairs/preview-users:/run/secrets/static-affairs-preview-users:ro
     depends_on:
       - app
     networks:

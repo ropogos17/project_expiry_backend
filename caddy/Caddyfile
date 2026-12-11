@@ -6,7 +6,7 @@ static-affairs.secspine.dev {
     header Strict-Transport-Security "max-age=31536000"
 
     basic_auth {
-        import /etc/caddy/preview-users
+        import /run/secrets/static-affairs-preview-users
     }
 
     reverse_proxy static-affairs:3000 {
