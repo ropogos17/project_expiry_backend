@@ -3,6 +3,8 @@ api.project-expiry.secspine.dev {
 }
 
 static-affairs.secspine.dev {
+    header Strict-Transport-Security "max-age=31536000"
+
     basic_auth {
         import /etc/caddy/preview-users
     }
